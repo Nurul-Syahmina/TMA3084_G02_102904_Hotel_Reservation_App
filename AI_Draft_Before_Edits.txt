@@ -1,0 +1,207 @@
+import 'package:flutter/material.dart';
+
+class BookingFormPage extends StatefulWidget {
+  const BookingFormPage({super.key});
+
+  @override
+  State<BookingFormPage> createState() => _BookingFormPageState();
+}
+
+class _BookingFormPageState extends State<BookingFormPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+
+  DateTime? _checkInDate;
+  bool _acceptedPolicy = false;
+  bool _submitted = false;
+
+  String? _dateError;
+  String? _policyError;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  String? _validateName(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return 'Please enter your name';
+    }
+    if (trimmed.length < 3) {
+      return 'Name must have at least 3 characters';
+    }
+    return null;
+  }
+
+  String? _validatePhone(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return 'Please enter your phone number';
+    }
+    if (!RegExp(r'^\d{10,11}$').hasMatch(trimmed)) {
+      return 'Use 10 or 11 digits, numbers only';
+    }
+    return null;
+  }
+
+  Future<void> _pickCheckInDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _checkInDate ?? now,
+      firstDate: now.subtract(const Duration(days: 365)),
+      lastDate: now.add(const Duration(days: 365 * 2)),
+    );
+
+    if (picked != null) {
+      setState(() {
+        _checkInDate = picked;
+        if (_submitted) {
+          _dateError = null;
+        }
+      });
+    }
+  }
+
+  void _submit() {
+    setState(() {
+      _submitted = true;
+      _dateError = _checkInDate == null ? 'Choose a check-in date' : null;
+      _policyError =
+          _acceptedPolicy ? null : 'Please accept the hotel policy';
+    });
+
+    final isFormValid = _formKey.currentState?.validate() ?? false;
+    if (!isFormValid || _dateError != null || _policyError != null) {
+      return;
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const RoomSelectionPage(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Hotel Booking')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: _formKey,
+          autovalidateMode: _submitted
+              ? AutovalidateMode.onUserInteraction
+              : AutovalidateMode.disabled,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: _nameController,
+                decoration: const InputDecoration(labelText: 'Guest name'),
+                validator: _validateName,
+                onChanged: (_) {
+                  if (_submitted) {
+                    _formKey.currentState?.validate();
+                  }
+                },
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _phoneController,
+                decoration: const InputDecoration(labelText: 'Phone number'),
+                keyboardType: TextInputType.phone,
+                validator: _validatePhone,
+                onChanged: (_) {
+                  if (_submitted) {
+                    _formKey.currentState?.validate();
+                  }
+                },
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: _pickCheckInDate,
+                child: Text(
+                  _checkInDate == null
+                      ? 'Choose check-in date'
+                      : 'Check-in: ${_checkInDate!.toLocal().toString().split(' ').first}',
+                ),
+              ),
+              if (_dateError != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  _dateError!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
+              const SizedBox(height: 16),
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _acceptedPolicy = !_acceptedPolicy;
+                    if (_submitted) {
+                      _policyError = _acceptedPolicy
+                          ? null
+                          : 'Please accept the hotel policy';
+                    }
+                  });
+                },
+                child: Row(
+                  children: [
+                    Checkbox(
+                      value: _acceptedPolicy,
+                      onChanged: (value) {
+                        setState(() {
+                          _acceptedPolicy = value ?? false;
+                          if (_submitted) {
+                            _policyError = _acceptedPolicy
+                                ? null
+                                : 'Please accept the hotel policy';
+                          }
+                        });
+                      },
+                    ),
+                    const Expanded(
+                      child: Text('I accept the hotel policy'),
+                    ),
+                  ],
+                ),
+              ),
+              if (_policyError != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  _policyError!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: _submit,
+                child: const Text('Reserve'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class RoomSelectionPage extends StatelessWidget {
+  const RoomSelectionPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Choose Your Room')),
+      body: const Center(
+        child: Text('Choose Your Room'),
+      ),
+    );
+  }
+}

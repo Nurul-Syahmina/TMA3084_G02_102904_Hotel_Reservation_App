@@ -86,6 +86,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
       appBar: AppBar(title: const Text('Book a Room')),
       body: Form(
         key: _formKey,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
