@@ -14,11 +14,11 @@ class MyApp extends StatelessWidget {
       title: 'Hotel Reservation App',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepPurple,
+          seedColor: const Color(0xFFE91E63),
         ),
         appBarTheme:const AppBarTheme(
-          backgroundColor: Color(0xFFF2EAF7),
-          foregroundColor: Color(0xFF24212A),
+          backgroundColor: Color(0xFFFCE4EC),
+          foregroundColor: Color(0xFF880E4F),
         ),
         useMaterial3: true,
       ),

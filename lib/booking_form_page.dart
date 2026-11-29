@@ -89,6 +89,52 @@ class _BookingFormPageState extends State<BookingFormPage> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 1000),
+              builder: (context, opacity, child) {
+                return Opacity(
+                  opacity: opacity,
+                  child: child,
+                );
+              },
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Welcome!',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Book your stay and enjoy a comfortable experience.',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Guest Information',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
             TextFormField(
               controller: _nameController,
               decoration: const InputDecoration(
@@ -108,6 +154,13 @@ class _BookingFormPageState extends State<BookingFormPage> {
               validator: validatePhone,
             ),
             const SizedBox(height: 16),
+            Text(
+              'Stay Details',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
             OutlinedButton(
               onPressed: _pickDate,
               child: Text(
@@ -116,7 +169,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
                     : DateFormat('dd/MM/yyyy').format(_checkIn!),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF6F52A2),
+                  color: Color(0xFF880E4F),
                 ),
               ),
             ),
@@ -195,7 +248,35 @@ class _BookingFormPageState extends State<BookingFormPage> {
                 child: Text(policyError, style: errorStyle),
               ),
             const SizedBox(height: 16),
-            FilledButton(onPressed: _submit, child: const Text('Reserve')),
+            TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0.8, end: 1.0),
+              duration: const Duration(milliseconds: 500),
+              builder: (context, scale, child) {
+                return Transform.scale(
+                  scale: scale,
+                  child: child,
+                );
+              },
+              child: SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: FilledButton(
+                  onPressed: _submit,
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Reserve',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
