@@ -52,6 +52,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '356717325652',
     projectId: 'tma3084-hotel-reservation-46a8',
     authDomain: 'tma3084-hotel-reservation-46a8.firebaseapp.com',
+    databaseURL: 'https://tma3084-hotel-reservation-46a8-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'tma3084-hotel-reservation-46a8.firebasestorage.app',
     measurementId: 'G-S4FVWQLH8E',
   );
@@ -61,14 +62,15 @@ class DefaultFirebaseOptions {
     appId: '1:356717325652:android:1c4ede6ac54e53de66acc1',
     messagingSenderId: '356717325652',
     projectId: 'tma3084-hotel-reservation-46a8',
+    databaseURL: 'https://tma3084-hotel-reservation-46a8-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'tma3084-hotel-reservation-46a8.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDJwa3GOjdwpsigc0pgBcpLMRyijkBlr2s',
     appId: '1:356717325652:ios:6e35db90fc7667b866acc1',
     messagingSenderId: '356717325652',
     projectId: 'tma3084-hotel-reservation-46a8',
+    databaseURL: 'https://tma3084-hotel-reservation-46a8-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'tma3084-hotel-reservation-46a8.firebasestorage.app',
     iosBundleId: 'com.example.hotelReservationApp',
   );
